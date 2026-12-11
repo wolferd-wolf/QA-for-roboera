@@ -176,11 +176,11 @@ export function App() {
     [],
   );
 
-  const loadBundledSample = async (preset: "indian" | "dashcam") => {
+  const loadBundledSample = async (preset: "dashcam" | "synth") => {
     const mp4Path =
-      preset === "indian" ? "./sample/sample_redacted.mp4" : "./sample/dashcam_redacted.mp4";
+      preset === "dashcam" ? "./sample/sample_redacted.mp4" : "./sample/synth_redacted.mp4";
     const jsonPath =
-      preset === "indian" ? "./sample/qa_review.json" : "./sample/dashcam_qa_review.json";
+      preset === "dashcam" ? "./sample/qa_review.json" : "./sample/synth_qa_review.json";
     try {
       setStatusBanner("Loading sample dataset");
       const resp = await fetch(jsonPath);
@@ -381,7 +381,8 @@ export function App() {
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => void loadBundledSample("indian")}
+            onClick={() => void loadBundledSample("dashcam")}
+            title="Load 18.6s street dashcam sample (557 frames, faces & license plates)"
           >
             <Film size={14} />
             <span>Load Sample Dataset</span>
@@ -390,11 +391,11 @@ export function App() {
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => void loadBundledSample("dashcam")}
-            title="Load secondary Oldenburg dashcam street sample"
+            onClick={() => void loadBundledSample("synth")}
+            title="Load 10s synthetic multi-class sample (300 frames, faces, plates & screens)"
           >
             <Film size={14} />
-            <span>Dashcam Sample</span>
+            <span>Synthetic 10s Sample</span>
           </button>
 
           <button

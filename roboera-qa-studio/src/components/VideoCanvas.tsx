@@ -147,7 +147,19 @@ export const VideoCanvas: React.FC<VideoCanvasProps> = ({
         const offCtx = off.getContext("2d");
         if (!offCtx) continue;
         offCtx.imageSmoothingEnabled = true;
-        offCtx.drawImage(video, x1, y1, x2 - x1, y2 - y1, 0, 0, blockW, blockH);
+        const vxScale = (video.videoWidth || videoWidth) / Math.max(1, videoWidth);
+        const vyScale = (video.videoHeight || videoHeight) / Math.max(1, videoHeight);
+        offCtx.drawImage(
+          video,
+          x1 * vxScale,
+          y1 * vyScale,
+          Math.max(1, (x2 - x1) * vxScale),
+          Math.max(1, (y2 - y1) * vyScale),
+          0,
+          0,
+          blockW,
+          blockH,
+        );
 
         ctx.save();
         ctx.imageSmoothingEnabled = false;
@@ -250,6 +262,35 @@ export const VideoCanvas: React.FC<VideoCanvasProps> = ({
   useEffect(() => {
     drawOverlay();
   }, [drawOverlay, currentFrame, displaySize]);
+
+  useEffect(() => {
+    let rafId = 0;
+    const syncLoop = () => {
+      const v = videoRef.current;
+      if (v && !v.paused && !v.ended) {
+        onTimeUpdate(v.currentTime);
+        rafId = window.requestAnimationFrame(syncLoop);
+      }
+    };
+    const v = videoRef.current;
+    if (!v) return;
+    const onPlay = () => {
+      window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(syncLoop);
+    };
+    const onStop = () => {
+      window.cancelAnimationFrame(rafId);
+    };
+    v.addEventListener("play", onPlay);
+    v.addEventListener("pause", onStop);
+    v.addEventListener("ended", onStop);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      v.removeEventListener("play", onPlay);
+      v.removeEventListener("pause", onStop);
+      v.removeEventListener("ended", onStop);
+    };
+  }, [onTimeUpdate, videoRef, videoUrl]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!videoUrl) return;
