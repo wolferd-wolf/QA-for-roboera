@@ -1,0 +1,16 @@
+# Python / Stage 1
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+models/*.onnx
+eval_data/
+eval_output*/
+output*/
+*.mp4
+!roboera-qa-studio/public/sample/*.mp4
+
+# Node / Stage 2
+roboera-qa-studio/node_modules/
+roboera-qa-studio/dist/
