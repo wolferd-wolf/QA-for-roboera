@@ -469,8 +469,8 @@ export function App() {
                   ...prev,
                   video_metadata: {
                     ...prev.video_metadata,
-                    width: w || prev.video_metadata.width,
-                    height: h || prev.video_metadata.height,
+                    width: prev.video_metadata.width || w,
+                    height: prev.video_metadata.height || h,
                     total_frames: estFrames,
                   },
                 };
