@@ -45,7 +45,7 @@ export function App() {
   const [exportOpen, setExportOpen] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [statusBanner, setStatusBanner] = useState<string>(
-    "Ready — Load Sample Dataset or drop MP4 + qa_review.json",
+    "Load a sample or drop MP4 + qa_review.json",
   );
 
   const fps = report?.video_metadata.fps || 30.0;
@@ -53,12 +53,14 @@ export function App() {
   const videoWidth = report?.video_metadata.width || 1280;
   const videoHeight = report?.video_metadata.height || 720;
 
+  // Cleanup blob URL on unmount
   useEffect(() => {
     return () => {
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
     };
   }, []);
 
+  // Autosave to IndexedDB whenever report or actions mutate
   useEffect(() => {
     if (!datasetKey || !report) return;
     const timer = window.setTimeout(() => {
@@ -110,6 +112,7 @@ export function App() {
     seekFrame(prev);
   }, [currentFrame, flaggedIndices, seekFrame]);
 
+  // Global NLE keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -179,7 +182,7 @@ export function App() {
     const jsonPath =
       preset === "indian" ? "./sample/qa_review.json" : "./sample/dashcam_qa_review.json";
     try {
-      setStatusBanner("Loading bundled sample dataset...");
+      setStatusBanner("Loading sample dataset");
       const resp = await fetch(jsonPath);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const parsed = (await resp.json()) as QAReviewReport;
@@ -363,10 +366,11 @@ export function App() {
         void handleFilesSelected(e.dataTransfer.files);
       }}
     >
+      {/* Top Studio Header */}
       <header className="studio-header">
         <div className="brand-block">
-          <ShieldCheck size={18} className="text-emerald" />
-          <h1>RoboEra Stage 2 — Local QA & Egocentric Action Studio</h1>
+          <ShieldCheck size={16} strokeWidth={1.5} className="text-emerald" />
+          <h1>RoboEra QA Studio</h1>
         </div>
 
         <div className="header-actions">
@@ -422,6 +426,7 @@ export function App() {
         </div>
       </header>
 
+      {/* Main 3-Column NLE Workspace */}
       <main className="studio-workspace">
         <QaQueuePanel
           frames={report?.frames ?? []}
@@ -475,6 +480,7 @@ export function App() {
               const f = Math.min(Math.max(0, totalFrames - 1), Math.round(t * fps));
               setCurrentFrame(f);
             }}
+            onOpenLocalFiles={() => fileInputRef.current?.click()}
           />
 
           <TimelineBar
