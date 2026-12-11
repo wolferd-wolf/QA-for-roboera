@@ -1,0 +1,157 @@
+{
+  "video_metadata": {
+    "source_file": "indian_plates.mp4",
+    "redacted_file": "indian_plates_redacted.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 3.0,
+    "total_frames": 9,
+    "processing_fps": 3.42
+  },
+  "summary": {
+    "auto_redacted_boxes": 9,
+    "needs_qa_frames": 0,
+    "detections_by_class": {
+      "face": 3,
+      "license_plate": 6,
+      "screen": 0
+    }
+  },
+  "frames": [
+    {
+      "frame_idx": 0,
+      "timestamp_sec": 0.0,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_0_0",
+          "class": "license_plate",
+          "confidence": 0.7436,
+          "status": "auto_redacted",
+          "bbox_xyxy": [248, 221, 1203, 429]
+        }
+      ]
+    },
+    {
+      "frame_idx": 1,
+      "timestamp_sec": 0.333,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_1_0",
+          "class": "license_plate",
+          "confidence": 0.7428,
+          "status": "auto_redacted",
+          "bbox_xyxy": [248, 220, 1204, 428]
+        }
+      ]
+    },
+    {
+      "frame_idx": 2,
+      "timestamp_sec": 0.667,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_2_0",
+          "class": "license_plate",
+          "confidence": 0.7424,
+          "status": "auto_redacted",
+          "bbox_xyxy": [248, 220, 1204, 428]
+        }
+      ]
+    },
+    {
+      "frame_idx": 3,
+      "timestamp_sec": 1.0,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_3_0",
+          "class": "license_plate",
+          "confidence": 0.7451,
+          "status": "auto_redacted",
+          "bbox_xyxy": [567, 574, 728, 620]
+        }
+      ]
+    },
+    {
+      "frame_idx": 4,
+      "timestamp_sec": 1.333,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_4_0",
+          "class": "license_plate",
+          "confidence": 0.7452,
+          "status": "auto_redacted",
+          "bbox_xyxy": [567, 574, 728, 620]
+        }
+      ]
+    },
+    {
+      "frame_idx": 5,
+      "timestamp_sec": 1.667,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_5_0",
+          "class": "license_plate",
+          "confidence": 0.7453,
+          "status": "auto_redacted",
+          "bbox_xyxy": [567, 574, 728, 620]
+        }
+      ]
+    },
+    {
+      "frame_idx": 6,
+      "timestamp_sec": 2.0,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_6_0",
+          "class": "face",
+          "confidence": 0.9141,
+          "status": "auto_redacted",
+          "bbox_xyxy": [274, 41, 336, 124]
+        }
+      ]
+    },
+    {
+      "frame_idx": 7,
+      "timestamp_sec": 2.333,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_7_0",
+          "class": "face",
+          "confidence": 0.9137,
+          "status": "auto_redacted",
+          "bbox_xyxy": [274, 41, 336, 124]
+        }
+      ]
+    },
+    {
+      "frame_idx": 8,
+      "timestamp_sec": 2.667,
+      "needs_qa": false,
+      "flag_reasons": [],
+      "detections": [
+        {
+          "id": "det_8_0",
+          "class": "face",
+          "confidence": 0.914,
+          "status": "auto_redacted",
+          "bbox_xyxy": [274, 41, 336, 124]
+        }
+      ]
+    }
+  ]
+}
